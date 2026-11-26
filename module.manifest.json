@@ -1,0 +1,19 @@
+{
+  "name": "auth-api-demo",
+  "version": "0.1.0",
+  "files": {
+    "src": "src/modules/auth-api-demo"
+  },
+  "dependencies": {
+    "jose": "^5.9.6",
+    "zod": "^3.23.8"
+  },
+  "env": {
+    "JWT_SECRET": "change-me-in-production",
+    "DATABASE_URL": "postgresql://user:pass@localhost:5432/app"
+  },
+  "postInstall": [
+    "Run npm install to install added dependencies",
+    "Copy .env.example to .env and configure your keys"
+  ]
+}

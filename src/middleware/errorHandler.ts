@@ -20,6 +20,12 @@ export function errorHandler(
     });
   }
 
+  if (err.message === "SESSION_NOT_FOUND") {
+    return res.status(404).json({
+      error: "Session not found",
+    });
+  }
+
   return res.status(500).json({
     error: "Internal server error",
   });

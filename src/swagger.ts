@@ -28,6 +28,32 @@ const swaggerSpec = {
           },
         },
       },
+      Session: {
+        type: "object",
+        properties: {
+          id: {
+            type: "string",
+            example: "9f86d081884c7d65",
+          },
+          ip: {
+            type: "string",
+            example: "127.0.0.1",
+          },
+          userAgent: {
+            type: "string",
+            example: "Mozilla/5.0 (X11; Linux x86_64) Chrome/131.0.0.0",
+          },
+          createdAt: {
+            type: "string",
+            format: "date-time",
+            example: "2026-11-27T08:30:00.000Z",
+          },
+          current: {
+            type: "boolean",
+            example: true,
+          },
+        },
+      },
     },
 
     securitySchemes: {
@@ -170,6 +196,103 @@ const swaggerSpec = {
               },
             },
           },
+        },
+      },
+    },
+
+    "/auth/sessions": {
+      get: {
+        summary: "List active sessions for current user",
+        security: [{ sessionCookie: [] }],
+        responses: {
+          "200": {
+            description: "List of active sessions",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    sessions: {
+                      type: "array",
+                      items: {
+                        $ref: "#/components/schemas/Session",
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+          "401": { description: "Not authenticated" },
+        },
+      },
+    },
+
+    "/auth/sessions/{id}": {
+      delete: {
+        summary: "Revoke a specific active session",
+        security: [{ sessionCookie: [] }],
+        parameters: [
+          {
+            name: "id",
+            in: "path",
+            required: true,
+            schema: {
+              type: "string",
+              example: "9f86d081884c7d65",
+            },
+          },
+        ],
+        responses: {
+          "200": {
+            description: "Session revoked",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    success: {
+                      type: "string",
+                      example: "Session revoked",
+                    },
+                  },
+                },
+              },
+            },
+          },
+          "400": { description: "Invalid session ID" },
+          "401": { description: "Not authenticated" },
+          "404": { description: "Session not found" },
+        },
+      },
+    },
+
+    "/auth/logout-all": {
+      post: {
+        summary: "Logout from all other devices",
+        security: [{ sessionCookie: [] }],
+        responses: {
+          "200": {
+            description: "All other sessions revoked",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    success: {
+                      type: "string",
+                      example: "Logged out from all other devices",
+                    },
+                    revokedCount: {
+                      type: "integer",
+                      example: 2,
+                    },
+                  },
+                },
+              },
+            },
+          },
+          "401": { description: "Not authenticated" },
         },
       },
     },

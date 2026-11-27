@@ -1,10 +1,7 @@
-import type {
-  Request,
-  Response,
-  NextFunction,
-} from "express";
+import type { Request, Response, NextFunction } from "express";
 import prisma from "../db.js";
 import redis from "../redis.js";
+import type { SessionData } from "../services/auth.js";
 
 export async function requireAuth(
   req: Request,
@@ -20,17 +17,19 @@ export async function requireAuth(
   }
 
   // Look up the active session in Redis first before querying PostgreSQL.
-  const userId = await redis.get(`session:${sessionId}`);
+  const rawSession = await redis.get(`session:${sessionId}`);
 
-  if (!userId) {
+  if (!rawSession) {
     return res.status(401).json({
       error: "Invalid session",
     });
   }
 
+  const session = JSON.parse(rawSession) as SessionData;
+
   const user = await prisma.user.findUnique({
     where: {
-      id: Number(userId),
+      id: Number(session.userId),
     },
   });
 
@@ -41,6 +40,7 @@ export async function requireAuth(
   }
 
   req.user = user;
+  req.sessionId = sessionId;
 
   next();
 }

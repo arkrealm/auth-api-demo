@@ -5,6 +5,7 @@ export const loginRateLimiter = rateLimit({
   limit: 10,
   standardHeaders: "draft-8",
   legacyHeaders: false,
+  skip: () => process.env.NODE_ENV === "test",
   message: {
     error: "Too many login attempts. Please try again later.",
   },

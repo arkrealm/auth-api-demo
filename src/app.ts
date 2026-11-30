@@ -20,6 +20,10 @@ app.use(helmet());
 app.use(express.json());
 app.use(cookieParser());
 
+app.get("/health", (_req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+
 app.use("/auth", authRoutes);
 
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));

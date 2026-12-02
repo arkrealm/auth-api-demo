@@ -1,15 +1,19 @@
 # Auth API Demo (`@arkrealm/auth-api-demo`)
 
-An open-source, production-structured session-based authentication API by **ArkRealm**, built with Node.js 24, TypeScript, Express 5, PostgreSQL 18, Redis 8, Prisma 7, Docker, and Vitest.
+An open-source, production-structured session-based authentication API by [**ArkRealm**](https://arkrealm.mukteswar.me), built with Node.js 24, TypeScript, Express 5, PostgreSQL 18, Redis 8, Prisma 7, Docker, and Vitest.
+
+* **Live Hosted Demo:** [auth.mukteswar.me](https://auth.mukteswar.me)
+* **Storefront & Full Starter Kit:** [arkrealm.mukteswar.me/products/auth-starter](https://arkrealm.mukteswar.me/products/auth-starter)
+* **Documentation:** [arkrealm.mukteswar.me/docs](https://arkrealm.mukteswar.me/docs)
 
 > **Looking for the full production starter kit?**
-> This public repository demonstrates ArkRealm's architecture, layering, and Docker workflow using Redis-backed HTTP-only sessions and multi-device session management. For Argon2id password hashing, TOTP two-factor authentication, Google OAuth 2.0 (PKCE + One Tap), email verification, password reset flows, Origin CSRF protection, health/readiness probes, and commercial licensing, check out [**ArkRealm Auth API (Full Starter Kit)**](https://arkrealm.gumroad.com/l/auth-api).
+> This public repository demonstrates ArkRealm's architecture, layering, and Docker workflow using Redis-backed HTTP-only sessions and multi-device session management. For Argon2id password hashing, TOTP two-factor authentication, Google OAuth 2.0 (PKCE + One Tap), email verification, password reset flows, Origin CSRF protection, health/readiness probes, and commercial licensing, check out [**ArkRealm Auth Starter**](https://arkrealm.mukteswar.me/products/auth-starter).
 
 ## Demo vs. Full Starter Kit
 
-| Capability | `auth-api-demo` (Free / MIT) | [`arkrealm/auth-api`](https://arkrealm.gumroad.com/l/auth-api) (Full Kit) |
+| Capability | `auth-api-demo` (Free / MIT) | [**ArkRealm Auth Starter**](https://arkrealm.mukteswar.me/products/auth-starter) (Full Kit) |
 | ----- | ----- | ----- |
-| **Stack** | Node.js 24, Express 5, TypeScript, Prisma 7, PostgreSQL 18, Redis 8 | Node.js 24, Express 5, TypeScript, Prisma 7, PostgreSQL 18, Redis 8 |
+| **Stack** | Node.js 24, Express 5, TypeScript, Prisma 7, PostgreSQL 18, Redis 8 | Node.js 24, Express 5, TypeScript, Prisma 7, PostgreSQL 18, Redis 8 (+ Next.js 16 UI) |
 | **Auth & Session Strategy** | Stateful Redis sessions + `HttpOnly` `SameSite=Lax` cookie + multi-device session revocation | Stateful Redis sessions + `Origin` CSRF validation + multi-device session management |
 | **Password Hashing** | `bcrypt` | `Argon2id` (OWASP-recommended parameters) |
 | **Two-Factor Auth (2FA)** | — | TOTP 2FA (AES-256-GCM encrypted secrets, step replay lock, 8 single-use backup codes) |
@@ -298,8 +302,8 @@ pnpm test
 
 Need Argon2id password hashing, TOTP two-factor authentication, Google OAuth 2.0 (PKCE + One Tap), email verification, password reset flows, and commercial rights for client or SaaS projects?
 
-👉 [**Get ArkRealm Auth API on Gumroad**](https://arkrealm.gumroad.com/l/auth-api)
+👉 [**Get ArkRealm Auth Starter**](https://arkrealm.mukteswar.me/products/auth-starter) · [**Read the Docs**](https://arkrealm.mukteswar.me/docs)
 
 ## License
 
-Released under the [MIT License](./LICENSE) by **ArkRealm**.
+Released under the [MIT License](./LICENSE) by [**ArkRealm**](https://arkrealm.mukteswar.me).

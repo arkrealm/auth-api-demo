@@ -1,0 +1,20 @@
+# ArkRealm
+
+> Production-grade, self-hosted Node.js and TypeScript authentication starter kits, open-source reference architectures, and a manifest-driven CLI (`npx arkrealm`) built with Node.js 24, Express 5, TypeScript, Next.js, Prisma 7, PostgreSQL 18, and Redis 8.
+
+## Core Product & Live Demo
+
+- [ArkRealm Storefront & Module Catalog](https://arkrealm.mukteswar.me/): Commercial self-hosted authentication and backend starter kits featuring Argon2id hashing, TOTP 2FA, Google OAuth 2.0 (PKCE + One Tap), email verification, password resets, and Origin CSRF protection.
+- [Documentation & CLI Guide](https://arkrealm.mukteswar.me/docs): Setup instructions, environment configuration, architecture overview, and CLI usage documentation for ArkRealm modules.
+- [Live Hosted Auth Demo](https://auth.mukteswar.me/): Interactive full-stack demo showcasing stateful HttpOnly Redis sessions, TOTP two-factor authentication, Google OAuth 2.0, and multi-device session revocation.
+
+## Open-Source Repositories & CLI
+
+- [arkrealm/auth-api-demo](https://github.com/arkrealm/auth-api-demo): Open-source stateful HttpOnly cookie and Redis session authentication API built with Node.js 24, Express 5, TypeScript, Prisma 7, PostgreSQL 18, Redis 8, Docker, and Vitest.
+- [arkrealm/auth-ui-demo](https://github.com/arkrealm/auth-ui-demo): Open-source Next.js App Router reference frontend wired to `auth-api-demo` with multi-device session management and zero external UI component dependencies.
+- [arkrealm/cli](https://github.com/arkrealm/cli): Official CLI (`npx arkrealm`) for scaffolding and managing ArkRealm full-stack starter modules.
+- [arkrealm npm Package](https://www.npmjs.com/package/arkrealm): Published npm package providing the `npx arkrealm` scaffolding tool.
+
+## Optional
+
+- [ArkRealm GitHub Organization](https://github.com/arkrealm): Central GitHub organization hosting open-source reference repositories and release updates.

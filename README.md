@@ -5,6 +5,8 @@ An open-source, production-structured session-based authentication API by [**Ark
 * **Live Hosted Demo:** [auth.mukteswar.me](https://auth.mukteswar.me)
 * **Storefront & Full Starter Kit:** [arkrealm.mukteswar.me/products/auth-starter](https://arkrealm.mukteswar.me/products/auth-starter)
 * **Documentation:** [arkrealm.mukteswar.me/docs](https://arkrealm.mukteswar.me/docs)
+* **OpenAPI Specification:** [`openapi.yaml`](./openapi.yaml)
+* **AI Crawler Index:** [`llms.txt`](./llms.txt)
 
 > **Looking for the full production starter kit?**
 > This public repository demonstrates ArkRealm's architecture, layering, and Docker workflow using Redis-backed HTTP-only sessions and multi-device session management. For Argon2id password hashing, TOTP two-factor authentication, Google OAuth 2.0 (PKCE + One Tap), email verification, password reset flows, Origin CSRF protection, health/readiness probes, and commercial licensing, check out [**ArkRealm Auth Starter**](https://arkrealm.mukteswar.me/products/auth-starter).
